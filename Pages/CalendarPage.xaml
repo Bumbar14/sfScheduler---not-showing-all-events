@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sfScheduler___not_showing_all_events.Pages.CalendarPage"
+                xmlns:local="clr-namespace:sfScheduler___not_showing_all_events.Pages"
+            xmlns:viewmodel="clr-namespace:sfScheduler___not_showing_all_events.PageModels"
+                x:DataType="viewmodel:CalendarPageModel"
+                 xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+                Shell.NavBarIsVisible="True">
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,*,Auto"
+           Padding="40">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#6692b9" Offset="0.1"/>
+                    <GradientStop Color="#b6927c" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Label Text="{Binding Text}"/>
+            <scheduler:SfScheduler x:Name="calendar"
+                                AppointmentsSource="{Binding ShowNights}"
+                                View="{Binding SchedulerView, Mode=TwoWay}"
+                                AllowedViews="Month"
+                                HeightRequest="500"
+                                Grid.Row="0"
+                                ShowBusyIndicator="{Binding ShowBusyIndicator}"
+                                QueryAppointmentsCommand="{Binding QueryAppointmentsCommand}"
+                                
+                Tapped="OnSchedulerTapped"
+                                >
+                <scheduler:SfScheduler.MonthView>
+                    <scheduler:SchedulerMonthView
+                     AppointmentDisplayMode="Text" 
+                     AppointmentIndicatorCount="1">
+                        <scheduler:SchedulerMonthView.ViewHeaderSettings>
+                            <scheduler:SchedulerViewHeaderSettings DayFormat="dddd" />
+                        </scheduler:SchedulerMonthView.ViewHeaderSettings>
+                    </scheduler:SchedulerMonthView>
+                </scheduler:SfScheduler.MonthView>
+
+                <scheduler:SfScheduler.BusyIndicatorTemplate>
+                    <DataTemplate>
+                        <Grid Background="LightGray" Opacity="0.7">
+                            <ActivityIndicator IsRunning="{Binding ShowBusyIndicator}" 
+                                            Color="{StaticResource OrangeVanColor}"
+                                             HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Label Text="Nalagam..." 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center" 
+                            TextColor="{StaticResource OrangeVanColor}"/>
+                        </Grid>
+                    </DataTemplate>
+                </scheduler:SfScheduler.BusyIndicatorTemplate>
+
+                <scheduler:SfScheduler.CellSelectionView>
+                    <scheduler:SchedulerCellSelectionView Stroke="Black"
+                                                       StrokeWidth="2"
+                                                       CornerRadius="15"
+                                                       Background="Orange"
+                                                       />
+                </scheduler:SfScheduler.CellSelectionView>
+
+                <scheduler:SfScheduler.AppointmentMapping>
+                    <scheduler:SchedulerAppointmentMapping
+                     Subject="NightName"
+                     StartTime="From"
+                     EndTime="To"
+                     Background="Background"
+                     IsAllDay="IsAllDay"
+                     Id="ID"
+                     />
+                </scheduler:SfScheduler.AppointmentMapping>
+            </scheduler:SfScheduler>
+
+
+
+            <Frame Grid.Row="2"
+                IsVisible="{Binding IsVisible}">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenSelectedNightCommand}"/>
+                </Frame.GestureRecognizers>
+                <HorizontalStackLayout>
+                   
+                    <StackLayout Margin="10,0,0,0">
+                        <Label Text="{Binding SelectedNight.NightName,
+                         StringFormat='Ime: {0}'}" />
+                        <Label Text="{Binding SelectedNight.Address,
+                         StringFormat='Kraj: {0}'}" />
+                        <Label Text="{Binding SelectedTrip.TripName,
+                         StringFormat='Pot: {0}'}" />
+                        
+                    </StackLayout>
+
+
+                </HorizontalStackLayout>
+
+
+            </Frame>
+
+
+        </Grid>
+    </ContentPage.Content>
+</local:BasePage>

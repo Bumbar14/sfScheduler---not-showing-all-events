@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36127.28 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sfScheduler - not showing all events", "sfScheduler - not showing all events.csproj", "{AC39D59B-73BF-4869-935D-8C4B92FFBBDA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AC39D59B-73BF-4869-935D-8C4B92FFBBDA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC39D59B-73BF-4869-935D-8C4B92FFBBDA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC39D59B-73BF-4869-935D-8C4B92FFBBDA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC39D59B-73BF-4869-935D-8C4B92FFBBDA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {26B1650F-D5B0-4F06-8CAF-0F8F2264B9B8}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sfScheduler___not_showing_all_events.Pages.WelcomePage"
+               xmlns:local="clr-namespace:sfScheduler___not_showing_all_events.Pages"
+            xmlns:viewmodel="clr-namespace:sfScheduler___not_showing_all_events.PageModels"
+                x:DataType="viewmodel:WelcomePageModel">
+    <VerticalStackLayout>
+        <Label 
+            Text="{Binding Text}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Button Text="Calendar"
+                Command="{Binding CalendarCommand}"/>
+    </VerticalStackLayout>
+</local:BasePage>
